@@ -20,8 +20,8 @@ VELOCITY_SCALE = 300
 
 DRAW_SCALE = 180
 
-CENTER_X = 300
-CENTER_Y = 300
+CENTER_X = 250
+CENTER_Y = 500
 
 # Store Index Finger Trajectory
 trajectory = []

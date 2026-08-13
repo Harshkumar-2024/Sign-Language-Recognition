@@ -32,6 +32,7 @@ VELOCITY_THRESHOLD = 0.005
 prediction_history = deque(maxlen=5)
 
 current_label = ""
+current_confidence = 0.0
 
 #open webcam
 
@@ -149,6 +150,7 @@ while cap.isOpened():
                     key=prediction_history.count
 
                 )
+                current_confidence = confidence
     else:
         previous_features = None
 
@@ -159,6 +161,16 @@ while cap.isOpened():
             (20, 50),
             cv2.FONT_HERSHEY_SIMPLEX,
             1,
+            (0, 255, 0),
+            2
+        )
+
+        cv2.putText(
+            frame,
+            f"Confidence: {current_confidence * 100:.1f}%",
+            (20, 85),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
             (0, 255, 0),
             2
         )

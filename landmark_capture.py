@@ -128,7 +128,6 @@ while cap.isOpened():
 
             previous_features = current_features.copy()
 
-
             sequence.append(final_features)
 
             if len(sequence) == 30:

@@ -78,10 +78,7 @@ def load_dataset(dataset_path="data/raw"):
 
         label_map[index] = label
 
-    with open(
-        "label_map.json",
-        "w"
-    ) as file:
+    with open("label_map.json","w") as file:
         json.dump(
             label_map,
             file,
@@ -91,6 +88,7 @@ def load_dataset(dataset_path="data/raw"):
     # Train Test Split
     X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.20,stratify=y,random_state=42,shuffle=True)
 
+# Here stratify preserve the same class proportions in training and testing
     # Print Information
     print("\n")
 
